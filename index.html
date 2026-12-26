@@ -1,8 +1,7 @@
 <!DOCTYPE HTML>
 <!--
 	Still & Story
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	- Every Family Has a Story to Keep
 -->
 <html>
 	<head>
@@ -11,6 +10,93 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			/* Multi-photo carousel inside a single family box */
+			.thumb-carousel {
+				position: relative;
+				width: 100%;
+				overflow: hidden;
+			}
+			.thumb-slides {
+				display: flex;
+				overflow-x: auto;
+				scroll-snap-type: x mandatory;
+				scroll-behavior: smooth;
+				scrollbar-width: none;
+			}
+			.thumb-slides::-webkit-scrollbar {
+				display: none;
+			}
+			.thumb-slide {
+				flex: 0 0 100%;
+				scroll-snap-align: start;
+				margin: 0;
+			}
+			.thumb-slide img {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+			.thumb-nav {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				z-index: 3;
+				background: rgba(18, 18, 20, 0.65);
+				color: #fff;
+				border: 0;
+				width: 2.2em;
+				height: 2.2em;
+				border-radius: 999px;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1rem;
+				line-height: 1;
+			}
+			.thumb-nav:hover {
+				background: rgba(18, 18, 20, 0.9);
+			}
+			.thumb-nav.prev { left: 0.6em; }
+			.thumb-nav.next { right: 0.6em; }
+			.thumb-dots {
+				position: absolute;
+				bottom: 0.6em;
+				left: 50%;
+				transform: translateX(-50%);
+				z-index: 3;
+				display: flex;
+				gap: 0.35em;
+				padding: 0.25em 0.5em;
+				border-radius: 999px;
+				background: rgba(18, 18, 20, 0.55);
+			}
+			.thumb-dot {
+				width: 0.45em;
+				height: 0.45em;
+				padding: 0;
+				border: 0;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.45);
+				cursor: pointer;
+			}
+			.thumb-dot.active {
+				background: #fff;
+			}
+			.thumb-badge {
+				position: absolute;
+				top: 0.6em;
+				right: 0.6em;
+				z-index: 3;
+				font-size: 0.72rem;
+				padding: 0.2em 0.55em;
+				border-radius: 999px;
+				background: rgba(18, 18, 20, 0.7);
+				color: #fff;
+				pointer-events: none;
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 
@@ -19,7 +105,7 @@
 
 				<!-- Header -->
 					<header id="header">
-						<h1><a href="index.html"><strong>Still & Story</strong></a></h1>
+						<h1><a href="index.html"><strong>Still &amp; Story</strong></a></h1>
 						<nav>
 							<ul>
 								<li><a href="#footer" class="icon solid fa-info-circle">About</a></li>
@@ -29,63 +115,73 @@
 
 				<!-- Main -->
 					<div id="main">
-						<article class="thumb">
-							<a href="images/fulls/01.jpg" class="image"><img src="images/thumbs/01.jpg" alt="" /></a>
-							<h2>Magna feugiat lorem</h2>
-							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
+
+						<!-- Example multi-photo family box (auto-cycles + arrows + scroll) -->
+						<article class="thumb" data-photos="images/fulls/01.jpg,images/fulls/01b.jpg,images/fulls/01c.jpg" data-interval="4000">
+							<a href="images/fulls/01.jpg" class="image thumb-lightbox-link">
+								<img src="images/fulls/01.jpg" alt="Family portrait 1" loading="lazy" />
+							</a>
+							<h2>Family 01 — Courtyard Session</h2>
+							<p>Comments: "Loved the candid expressions near the planter." — Neeladri Sarovaram</p>
 						</article>
-						<article class="thumb">
-							<a href="images/fulls/02.jpg" class="image"><img src="images/thumbs/02.jpg" alt="" /></a>
-							<h2>Nisl adipiscing</h2>
-							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
+
+						<!-- Example 2-photo family box -->
+						<article class="thumb" data-photos="images/fulls/02.jpg,images/fulls/02b.jpg" data-interval="4500">
+							<a href="images/fulls/02.jpg" class="image thumb-lightbox-link">
+								<img src="images/fulls/02.jpg" alt="Family portrait 2" loading="lazy" />
+							</a>
+							<h2>Family 02 — Morning Light</h2>
+							<p>Comments: "The 4x6 prints came out super natural and crisp."</p>
 						</article>
+
+						<!-- Single-photo family boxes (unchanged behavior) -->
 						<article class="thumb">
-							<a href="images/fulls/03.jpg" class="image"><img src="images/thumbs/03.jpg" alt="" /></a>
+							<a href="images/fulls/03.jpg" class="image"><img src="images/fulls/03.jpg" alt="" loading="lazy" /></a>
 							<h2>Tempus aliquam veroeros</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/04.jpg" class="image"><img src="images/thumbs/04.jpg" alt="" /></a>
+							<a href="images/fulls/04.jpg" class="image"><img src="images/fulls/04.jpg" alt="" loading="lazy" /></a>
 							<h2>Aliquam ipsum sed dolore</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/05.jpg" class="image"><img src="images/thumbs/05.jpg" alt="" /></a>
+							<a href="images/fulls/05.jpg" class="image"><img src="images/fulls/05.jpg" alt="" loading="lazy" /></a>
 							<h2>Cursis aliquam nisl</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/06.jpg" class="image"><img src="images/thumbs/06.jpg" alt="" /></a>
+							<a href="images/fulls/06.jpg" class="image"><img src="images/fulls/06.jpg" alt="" loading="lazy" /></a>
 							<h2>Sed consequat phasellus</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/07.jpg" class="image"><img src="images/thumbs/07.jpg" alt="" /></a>
+							<a href="images/fulls/07.jpg" class="image"><img src="images/fulls/07.jpg" alt="" loading="lazy" /></a>
 							<h2>Mauris id tellus arcu</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/08.jpg" class="image"><img src="images/thumbs/08.jpg" alt="" /></a>
+							<a href="images/fulls/08.jpg" class="image"><img src="images/fulls/08.jpg" alt="" loading="lazy" /></a>
 							<h2>Nunc vehicula id nulla</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/09.jpg" class="image"><img src="images/thumbs/09.jpg" alt="" /></a>
+							<a href="images/fulls/09.jpg" class="image"><img src="images/fulls/09.jpg" alt="" loading="lazy" /></a>
 							<h2>Neque et faucibus viverra</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/10.jpg" class="image"><img src="images/thumbs/10.jpg" alt="" /></a>
+							<a href="images/fulls/10.jpg" class="image"><img src="images/fulls/10.jpg" alt="" loading="lazy" /></a>
 							<h2>Mattis ante fermentum</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/11.jpg" class="image"><img src="images/thumbs/11.jpg" alt="" /></a>
+							<a href="images/fulls/11.jpg" class="image"><img src="images/fulls/11.jpg" alt="" loading="lazy" /></a>
 							<h2>Sed ac elementum arcu</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 						<article class="thumb">
-							<a href="images/fulls/12.jpg" class="image"><img src="images/thumbs/12.jpg" alt="" /></a>
+							<a href="images/fulls/12.jpg" class="image"><img src="images/fulls/12.jpg" alt="" loading="lazy" /></a>
 							<h2>Vehicula id nulla dignissim</h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
@@ -96,17 +192,17 @@
 						<div class="inner split">
 							<div>
 								<section>
-									<h2>Still&Story</h2>
+									<h2>Still &amp; Story</h2>
 									<p>Every Family Has a Story to Keep</p>
 								</section>
 								<section>
 									<h2>Follow me on ...</h2>
 									<ul class="icons">
-										<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+										<li><a href="https://surendra-arivappagari.github.io/" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
 									</ul>
 								</section>
 								<p class="copyright">
-									&copy; Unttled. Design: <a href="http://html5up.net">HTML5 UP</a>.
+									&copy; Still &amp; Story. Design: <a href="http://html5up.net">HTML5 UP</a>.
 								</p>
 							</div>
 							<div>
@@ -143,6 +239,158 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				(function () {
+					const thumbs = document.querySelectorAll('#main article.thumb[data-photos]');
+
+					thumbs.forEach((article) => {
+						const photos = article.dataset.photos
+							.split(',')
+							.map((s) => s.trim())
+							.filter(Boolean);
+
+						if (photos.length < 2) return;
+
+						const link = article.querySelector('a.image');
+						const title = article.querySelector('h2')?.textContent?.trim() || 'Photo';
+						let index = 0;
+						let timer = null;
+						let userInteracted = false;
+
+						// Build carousel wrapper
+						const carousel = document.createElement('div');
+						carousel.className = 'thumb-carousel';
+
+						const track = document.createElement('div');
+						track.className = 'thumb-slides';
+
+						photos.forEach((src, i) => {
+							const slide = document.createElement('div');
+							slide.className = 'thumb-slide';
+							const img = document.createElement('img');
+							img.src = src;
+							img.alt = `${title} (${i + 1} of ${photos.length})`;
+							img.loading = 'lazy';
+							slide.appendChild(img);
+							track.appendChild(slide);
+						});
+
+						// Badge showing total photos
+						const badge = document.createElement('span');
+						badge.className = 'thumb-badge';
+						badge.textContent = `1 / ${photos.length}`;
+
+						// Prev / Next buttons
+						const prevBtn = document.createElement('button');
+						prevBtn.type = 'button';
+						prevBtn.className = 'thumb-nav prev';
+						prevBtn.setAttribute('aria-label', 'Previous photo');
+						prevBtn.textContent = '‹';
+
+						const nextBtn = document.createElement('button');
+						nextBtn.type = 'button';
+						nextBtn.className = 'thumb-nav next';
+						nextBtn.setAttribute('aria-label', 'Next photo');
+						nextBtn.textContent = '›';
+
+						// Dots
+						const dotsWrap = document.createElement('div');
+						dotsWrap.className = 'thumb-dots';
+						const dots = photos.map((_, i) => {
+							const dot = document.createElement('button');
+							dot.type = 'button';
+							dot.className = 'thumb-dot' + (i === 0 ? ' active' : '');
+							dot.setAttribute('aria-label', `Show photo ${i + 1}`);
+							dot.addEventListener('click', (e) => {
+								e.preventDefault();
+								e.stopPropagation();
+								userInteracted = true;
+								stopAuto();
+								goTo(i);
+							});
+							dotsWrap.appendChild(dot);
+							return dot;
+						});
+
+						function goTo(i) {
+							index = (i + photos.length) % photos.length;
+							track.scrollTo({
+								left: index * track.clientWidth,
+								behavior: 'smooth'
+							});
+							badge.textContent = `${index + 1} / ${photos.length}`;
+							dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
+							if (link) {
+								link.setAttribute('href', photos[index]);
+							}
+						}
+
+						prevBtn.addEventListener('click', (e) => {
+							e.preventDefault();
+							e.stopPropagation();
+							userInteracted = true;
+							stopAuto();
+							goTo(index - 1);
+						});
+
+						nextBtn.addEventListener('click', (e) => {
+							e.preventDefault();
+							e.stopPropagation();
+							userInteracted = true;
+							stopAuto();
+							goTo(index + 1);
+						});
+
+						// Sync index when user swipes/scrolls manually
+						let scrollTimeout = null;
+						track.addEventListener('scroll', () => {
+							clearTimeout(scrollTimeout);
+							scrollTimeout = setTimeout(() => {
+								if (!track.clientWidth) return;
+								const detected = Math.round(track.scrollLeft / track.clientWidth);
+								if (detected !== index && detected >= 0 && detected < photos.length) {
+									index = detected;
+									badge.textContent = `${index + 1} / ${photos.length}`;
+									dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
+									if (link) link.setAttribute('href', photos[index]);
+								}
+							}, 80);
+						});
+
+						// Replace old <a> content with carousel inside the link so click-to-open still works
+						if (link) {
+							link.innerHTML = '';
+							carousel.appendChild(track);
+							carousel.appendChild(badge);
+							carousel.appendChild(prevBtn);
+							carousel.appendChild(nextBtn);
+							carousel.appendChild(dotsWrap);
+							link.appendChild(carousel);
+						}
+
+						const intervalMs = Number(article.dataset.interval) || 4000;
+						function startAuto() {
+							stopAuto();
+							if (userInteracted) return;
+							timer = setInterval(() => goTo(index + 1), intervalMs);
+						}
+						function stopAuto() {
+							if (timer) {
+								clearInterval(timer);
+								timer = null;
+							}
+						}
+
+						article.addEventListener('mouseenter', stopAuto);
+						article.addEventListener('mouseleave', startAuto);
+						window.addEventListener('resize', () => {
+							track.scrollLeft = index * track.clientWidth;
+						});
+
+						startAuto();
+					});
+				})();
+			</script>
 
 	</body>
 </html>
