@@ -5,20 +5,97 @@
 -->
 <html>
 	<head>
-		<title>Still & Story</title>
+		<title>Still &amp; Story</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<style>
+			/* Compact top strip (~10% header area) with round logo + email */
+			.brand-strip {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.75rem;
+				padding: 0.55rem 1.25rem;
+				min-height: 4.25rem;
+				background: rgba(24, 24, 27, 0.94);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+				position: relative;
+				z-index: 10002;
+			}
+			.brand-left {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+				min-width: 0;
+			}
+			.brand-logo {
+				width: 44px;
+				height: 44px;
+				border-radius: 50%;
+				object-fit: cover;
+				object-position: center top;
+				border: 1.5px solid rgba(255, 255, 255, 0.35);
+				flex-shrink: 0;
+			}
+			.brand-title {
+				margin: 0;
+				font-size: 1rem;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				white-space: nowrap;
+			}
+			.brand-email {
+				font-size: 0.85rem;
+				color: rgba(255, 255, 255, 0.82);
+				text-decoration: none;
+				border-bottom: 0;
+				white-space: nowrap;
+			}
+			.brand-email:hover {
+				color: #fff;
+			}
+
+			/* Offset wrapper slightly for the top strip and tighten tiles a little */
+			#wrapper {
+				padding-top: 0;
+			}
+			#main .thumb {
+				height: calc(37vh - 1.5rem);
+				min-height: 15.5rem;
+			}
+			@media screen and (max-width: 1280px) {
+				#main .thumb {
+					height: calc(34vh - 1.25rem);
+					min-height: 14rem;
+				}
+			}
+			@media screen and (max-width: 736px) {
+				.brand-strip {
+					padding: 0.5rem 0.9rem;
+					flex-wrap: wrap;
+				}
+				.brand-email {
+					font-size: 0.78rem;
+				}
+				#main .thumb {
+					height: 15rem;
+					min-height: 13rem;
+				}
+			}
+
 			/* Multi-photo carousel inside a single family box */
 			.thumb-carousel {
 				position: relative;
 				width: 100%;
+				height: 100%;
 				overflow: hidden;
 			}
 			.thumb-slides {
 				display: flex;
+				width: 100%;
+				height: 100%;
 				overflow-x: auto;
 				scroll-snap-type: x mandatory;
 				scroll-behavior: smooth;
@@ -29,52 +106,57 @@
 			}
 			.thumb-slide {
 				flex: 0 0 100%;
+				width: 100%;
+				height: 100%;
 				scroll-snap-align: start;
 				margin: 0;
 			}
 			.thumb-slide img {
 				display: block;
 				width: 100%;
-				height: auto;
+				height: 100%;
+				object-fit: cover;
 			}
 			.thumb-nav {
 				position: absolute;
 				top: 50%;
 				transform: translateY(-50%);
 				z-index: 3;
-				background: rgba(18, 18, 20, 0.65);
-				color: #fff;
+				background: rgba(18, 18, 20, 0.32);
+				color: rgba(255, 255, 255, 0.88);
 				border: 0;
-				width: 2.2em;
-				height: 2.2em;
+				width: 1.75em;
+				height: 1.75em;
 				border-radius: 999px;
 				cursor: pointer;
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				font-size: 1rem;
+				font-size: 0.85rem;
 				line-height: 1;
+				transition: background 0.2s ease, color 0.2s ease;
 			}
 			.thumb-nav:hover {
-				background: rgba(18, 18, 20, 0.9);
+				background: rgba(18, 18, 20, 0.68);
+				color: #fff;
 			}
-			.thumb-nav.prev { left: 0.6em; }
-			.thumb-nav.next { right: 0.6em; }
+			.thumb-nav.prev { left: 0.5em; }
+			.thumb-nav.next { right: 0.5em; }
 			.thumb-dots {
 				position: absolute;
-				bottom: 0.6em;
+				bottom: 0.55em;
 				left: 50%;
 				transform: translateX(-50%);
 				z-index: 3;
 				display: flex;
 				gap: 0.35em;
-				padding: 0.25em 0.5em;
+				padding: 0.22em 0.48em;
 				border-radius: 999px;
-				background: rgba(18, 18, 20, 0.55);
+				background: rgba(18, 18, 20, 0.42);
 			}
 			.thumb-dot {
-				width: 0.45em;
-				height: 0.45em;
+				width: 0.42em;
+				height: 0.42em;
 				padding: 0;
 				border: 0;
 				border-radius: 50%;
@@ -86,19 +168,28 @@
 			}
 			.thumb-badge {
 				position: absolute;
-				top: 0.6em;
-				right: 0.6em;
+				top: 0.55em;
+				right: 0.55em;
 				z-index: 3;
-				font-size: 0.72rem;
-				padding: 0.2em 0.55em;
+				font-size: 0.68rem;
+				padding: 0.18em 0.5em;
 				border-radius: 999px;
-				background: rgba(18, 18, 20, 0.7);
-				color: #fff;
+				background: rgba(18, 18, 20, 0.48);
+				color: rgba(255, 255, 255, 0.92);
 				pointer-events: none;
 			}
 		</style>
 	</head>
 	<body class="is-preload">
+
+		<!-- Top Brand Strip (~10% header area) -->
+		<div class="brand-strip" role="banner">
+			<div class="brand-left">
+				<img src="images/fulls/01.jpg" alt="Still &amp; Story logo" class="brand-logo" />
+				<p class="brand-title"><strong>Still &amp; Story</strong></p>
+			</div>
+			<a href="mailto:stillandstory2027@gmail.com" class="brand-email">stillandstory2027@gmail.com</a>
+		</div>
 
 		<!-- Wrapper -->
 			<div id="wrapper">
@@ -113,10 +204,10 @@
 						</nav>
 					</header>
 
-				<!-- Main -->
+				<!-- Main (9 Family Tiles) -->
 					<div id="main">
 
-						<!-- Family 01 (auto-cycles + arrows + scroll) -->
+						<!-- Family 01 -->
 						<article class="thumb" data-photos="images/fulls/01.jpg,images/fulls/01b.jpg,images/fulls/01c.jpg" data-interval="4000">
 							<a href="images/fulls/01.jpg" class="image thumb-lightbox-link">
 								<img src="images/fulls/01.jpg" alt="Family portrait 1" loading="lazy" />
@@ -125,7 +216,7 @@
 							<p>Comments: "Loved the candid expressions near the planter."</p>
 						</article>
 
-						<!-- Family 02 (auto-cycles + arrows + scroll) -->
+						<!-- Family 02 -->
 						<article class="thumb" data-photos="images/fulls/02.jpg,images/fulls/02b.jpg" data-interval="4500">
 							<a href="images/fulls/02.jpg" class="image thumb-lightbox-link">
 								<img src="images/fulls/02.jpg" alt="Family portrait 2" loading="lazy" />
@@ -134,7 +225,7 @@
 							<p>Comments: "The 4x6 prints came out super natural and crisp."</p>
 						</article>
 
-						<!-- Family 03 (arrows ready; add comma-separated paths in data-photos as you add shots) -->
+						<!-- Family 03 -->
 						<article class="thumb" data-photos="images/fulls/03.jpg" data-interval="4500">
 							<a href="images/fulls/03.jpg" class="image thumb-lightbox-link"><img src="images/fulls/03.jpg" alt="" loading="lazy" /></a>
 							<h2>Family 03 — </h2>
@@ -144,42 +235,42 @@
 						<!-- Family 04 -->
 						<article class="thumb" data-photos="images/fulls/04.jpg" data-interval="4500">
 							<a href="images/fulls/04.jpg" class="image thumb-lightbox-link"><img src="images/fulls/04.jpg" alt="" loading="lazy" /></a>
-							<h2>Family 04 - </h2>
+							<h2>Family 04 — </h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 
 						<!-- Family 05 -->
 						<article class="thumb" data-photos="images/fulls/05.jpg" data-interval="4500">
 							<a href="images/fulls/05.jpg" class="image thumb-lightbox-link"><img src="images/fulls/05.jpg" alt="" loading="lazy" /></a>
-							<h2>Family 05 - </h2>
+							<h2>Family 05 — </h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 
 						<!-- Family 06 -->
 						<article class="thumb" data-photos="images/fulls/06.jpg" data-interval="4500">
 							<a href="images/fulls/06.jpg" class="image thumb-lightbox-link"><img src="images/fulls/06.jpg" alt="" loading="lazy" /></a>
-							<h2>Family 06 - </h2>
+							<h2>Family 06 — </h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 
 						<!-- Family 07 -->
 						<article class="thumb" data-photos="images/fulls/07.jpg" data-interval="4500">
 							<a href="images/fulls/07.jpg" class="image thumb-lightbox-link"><img src="images/fulls/07.jpg" alt="" loading="lazy" /></a>
-							<h2>Family 07 - </h2>
+							<h2>Family 07 — </h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 
 						<!-- Family 08 -->
 						<article class="thumb" data-photos="images/fulls/08.jpg" data-interval="4500">
 							<a href="images/fulls/08.jpg" class="image thumb-lightbox-link"><img src="images/fulls/08.jpg" alt="" loading="lazy" /></a>
-							<h2>Family 08 - </h2>
+							<h2>Family 08 — </h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 
 						<!-- Family 09 -->
 						<article class="thumb" data-photos="images/fulls/09.jpg" data-interval="4500">
 							<a href="images/fulls/09.jpg" class="image thumb-lightbox-link"><img src="images/fulls/09.jpg" alt="" loading="lazy" /></a>
-							<h2>Family 09 - </h2>
+							<h2>Family 09 — </h2>
 							<p>Nunc blandit nisi ligula magna sodales lectus elementum non. Integer id venenatis velit.</p>
 						</article>
 					</div>
@@ -191,6 +282,7 @@
 								<section>
 									<h2>Still &amp; Story</h2>
 									<p>Every Family Has a Story to Keep</p>
+									<p><a href="mailto:stillandstory2027@gmail.com">stillandstory2027@gmail.com</a></p>
 								</section>
 								<section>
 									<h2>Follow me on ...</h2>
@@ -255,7 +347,6 @@
 						let timer = null;
 						let userInteracted = false;
 
-						// Build carousel wrapper
 						const carousel = document.createElement('div');
 						carousel.className = 'thumb-carousel';
 
@@ -273,7 +364,6 @@
 							track.appendChild(slide);
 						});
 
-						// Prev / Next buttons on all 9 boxes
 						const prevBtn = document.createElement('button');
 						prevBtn.type = 'button';
 						prevBtn.className = 'thumb-nav prev';
